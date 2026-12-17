@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARK LIAN D. PEREZ // Cyberpunk Portfolio</title>
+
+  <!-- Google Fonts: Orbitron, Rajdhani, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#05050a',
+            panel: '#0a0b14',
+            cyberCyan: '#00f0ff',
+            cyberPink: '#ff0055',
+            cyberYellow: '#fcee0a',
+            iceGray: '#e2e8f0',
+          },
+          fontFamily: {
+            display: ['Orbitron', 'sans-serif'],
+            body: ['Rajdhani', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-void: #05050a;
+      --bg-panel: #0a0b14;
+      --cyan: #00f0ff;
+      --pink: #ff0055;
+      --yellow: #fcee0a;
+      --text: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animated Subtle Grid Background */
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 22s linear infinite;
+      pointer-events: none;
+    }
+
+    .cyber-glow-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 240, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(255, 0, 127, 0.08), transparent 38%),
+        radial-gradient(circle at 50% 50%, rgba(252, 238, 10, 0.03), transparent 45%);
+      pointer-events: none;
+    }
+
+    @keyframes gridDrift {
+      0% {
+        background-position: 0 0;
+      }
+      100% {
+        background-position: 48px 48px;
+      }
+    }
+
+    /* Optional CRT Scanlines Overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.14) 0px,
+        rgba(0, 0, 0, 0.14) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      opacity: 0.45;
+      transition: opacity 0.3s ease;
+    }
+
+    .scanlines.off {
+      opacity: 0;
+    }
+
+    /* Chamfered / Angled Cyberpunk Card Corners */
+    .chamfer-card {
+      clip-path: polygon(
+        0 14px,
+        14px 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%
+      );
+    }
+
+    .chamfer-btn {
+      clip-path: polygon(
+        0 10px,
+        10px 0,
+        100% 0,
+        100% calc(100% - 10px),
+        calc(100% - 10px) 100%,
+        0 100%
+      );
+    }
+
+    .chamfer-sm {
+      clip-path: polygon(
+        0 8px,
+        8px 0,
+        100% 0,
+        100% calc(100% - 8px),
+        calc(100% - 8px) 100%,
+        0 100%
+      );
+    }
+
+    /* Neon Borders & Glows */
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
+    }
+    .glow-pink {
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.28);
+    }
+    .glow-yellow {
+      box-shadow: 0 0 16px rgba(252, 238, 10, 0.25);
+    }
+
+    /* Glitch Hover Effect on Hero Display Name */
+    .glitch {
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .glitch:hover::before,
+    .glitch.glitch-active::before {
+      opacity: 0.85;
+      color: var(--cyan);
+      z-index: -1;
+      animation: glitch-anim-1 0.35s infinite linear alternate-reverse;
+    }
+
+    .glitch:hover::after,
+    .glitch.glitch-active::after {
+      opacity: 0.85;
+      color: var(--pink);
+      z-index: -2;
+      animation: glitch-anim-2 0.35s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitch-anim-1 {
+      0% { transform: translate(-2px, -1px); clip-path: inset(10% 0 65% 0); }
+      25% { transform: translate(2px, 1px); clip-path: inset(40% 0 30% 0); }
+      50% { transform: translate(-1px, 2px); clip-path: inset(70% 0 10% 0); }
+      75% { transform: translate(2px, -2px); clip-path: inset(20% 0 55% 0); }
+      100% { transform: translate(-2px, 0); clip-path: inset(50% 0 25% 0); }
+    }
+
+    @keyframes glitch-anim-2 {
+      0% { transform: translate(2px, 1px); clip-path: inset(60% 0 15% 0); }
+      25% { transform: translate(-2px, -1px); clip-path: inset(25% 0 50% 0); }
+      50% { transform: translate(1px, -2px); clip-path: inset(10% 0 70% 0); }
+      75% { transform: translate(-2px, 2px); clip-path: inset(55% 0 20% 0); }
+      100% { transform: translate(2px, 0); clip-path: inset(30% 0 45% 0); }
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active Navigation Link */
+    .nav-link.active {
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.7);
+    }
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Skill Filter Active State */
+    .filter-tab.active {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyberCyan selection:text-obsidian">
+
+  <!-- Background Layers -->
+  <div class="cyber-grid"></div>
+  <div class="cyber-glow-bg"></div>
+  <div id="scanlines" class="scanlines"></div>
+
+  <!-- Fixed Cyberpunk HUD Top Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/80 backdrop-blur-md border-b border-cyberCyan/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / HUD Identifier -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyberCyan shadow-[0_0_10px_#00f0ff] animate-pulse"></span>
+        <span class="font-display font-bold tracking-wider text-sm sm:text-base text-white group-hover:text-cyberCyan transition">
+          MLD<span class="text-cyberPink">.</span>PEREZ
+        </span>
+        <span class="hidden sm:inline-block font-mono text-[10px] px-2 py-0.5 border border-cyberCyan/40 text-cyberCyan/90 bg-cyberCyan/10 rounded-sm">
+          V2.0
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-slate-300">
+        <a href="#about" class="nav-link hover:text-cyberCyan transition">About</a>
+        <a href="#experience" class="nav-link hover:text-cyberCyan transition">Experience</a>
+        <a href="#archive" class="nav-link hover:text-cyberCyan transition">Archive</a>
+        <a href="#skills" class="nav-link hover:text-cyberCyan transition">Skills</a>
+        <a href="#education" class="nav-link hover:text-cyberCyan transition">Education</a>
+        <a href="#portfolio" class="nav-link hover:text-cyberCyan transition">Portfolio</a>
+        <a href="#contact" class="nav-link hover:text-cyberCyan transition">Contact</a>
+      </nav>
+
+      <!-- Right HUD Controls -->
+      <div class="flex items-center gap-2.5">
+        <!-- CRT Scanline Toggle -->
+        <button
+          id="scanlineToggle"
+          type="button"
+          title="Toggle CRT Scanlines"
+          class="font-mono text-[10px] sm:text-xs px-2.5 py-1.5 border border-cyberYellow/50 text-cyberYellow hover:bg-cyberYellow/10 transition chamfer-sm flex items-center gap-1.5"
+        >
+          <i class="fa-solid fa-tv text-[10px]"></i>
+          <span id="scanlineLabel">CRT: ON</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle Menu"
+          class="md:hidden w-9 h-9 flex items-center justify-center border border-cyberCyan/50 text-cyberCyan hover:bg-cyberCyan/10 transition chamfer-sm"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-panel/95 backdrop-blur-lg border-t border-cyberCyan/20 px-6 py-4">
+      <nav class="flex flex-col gap-3 font-mono text-sm uppercase tracking-widest">
+        <a href="#about" class="mobile-link py-1.5 text-slate-200 hover:text-cyberCyan border-b border-white/5">01 // About</a>
+        <a href="#experience" class="mobile-link py-1.5 text-slate-200 hover:text-cyberCyan border-b border-white/5">02 // Experience</a>
+        <a href="#archive" class="mobile-link py-1.5 text-slate-200 hover:text-cyberCyan border-b border-white/5">03 // Archive</a>
+        <a href="#skills" class="mobile-link py-1.5 text-slate-200 hover:text-cyberCyan border-b border-white/5">04 // Skills</a>
+        <a href="#education" class="mobile-link py-1.5 text-slate-200 hover:text-cyberCyan border-b border-white/5">05 // Education</a>
+        <a href="#portfolio" class="mobile-link py-1.5 text-slate-200 hover:text-cyberCyan border-b border-white/5">06 // Portfolio</a>
+        <a href="#contact" class="mobile-link py-1.5 text-slate-200 hover:text-cyberCyan">07 // Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pt-16">
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="relative min-h-[calc(100vh-4rem)] flex items-center py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto w-full">
+        <!-- Top HUD Status Bar -->
+        <div class="flex flex-wrap items-center gap-3 mb-6 font-mono text-xs tracking-wider">
+          <span class="px-3 py-1 bg-panel/90 border border-cyberCyan/50 text-cyberCyan chamfer-sm">
+            <i class="fa-solid fa-terminal mr-1.5"></i>SYSTEM_ID // PORTFOLIO_V2.0
+          </span>
+          <span class="px-3 py-1 bg-panel/90 border border-emerald-400/50 text-emerald-400 chamfer-sm flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            ONLINE // DESIGN &amp; QA
+          </span>
+          <span class="px-3 py-1 bg-panel/90 border border-cyberYellow/40 text-cyberYellow chamfer-sm">
+            STATUS: AVAILABLE // MANILA_PH
+          </span>
+        </div>
+
+        <!-- Main Hero Content -->
+        <div class="max-w-4xl">
+          <p class="font-mono text-cyberPink text-sm sm:text-base tracking-widest uppercase mb-3">
+            &gt;_ Initializing Profile...
+          </p>
+
+          <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-tight mb-4">
+            <span class="glitch" data-text="MARK LIAN D. PEREZ">MARK LIAN D. PEREZ</span>
+          </h1>
+
+          <h2 class="font-display text-lg sm:text-2xl text-cyberCyan font-semibold tracking-wide mb-5">
+            Creative Website Designer <span class="text-cyberPink">|</span> UI/UX &amp; Design QA Specialist
+          </h2>
+
+          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">
+            Designing responsive websites with <span class="text-white font-semibold">Duda</span>,
+            <span class="text-white font-semibold">Figma</span>,
+            <span class="text-white font-semibold">Framer</span>,
+            <span class="text-white font-semibold">HTML</span>,
+            <span class="text-white font-semibold">CSS</span>, and
+            <span class="text-white font-semibold">React.js</span> — delivering clean, user-friendly interfaces and high-quality digital experiences.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap gap-4 mb-10">
+            <a
+              href="#experience"
+              class="chamfer-btn px-7 py-3.5 bg-cyberCyan text-obsidian font-display font-bold text-xs sm:text-sm tracking-widest uppercase hover:bg-white transition glow-cyan flex items-center gap-2"
+            >
+              <i class="fa-solid fa-bolt"></i> View Work / Experience
+            </a>
+            <a
+              href="#portfolio"
+              class="chamfer-btn px-7 py-3.5 bg-panel border border-cyberPink text-cyberPink font-display font-bold text-xs sm:text-sm tracking-widest uppercase hover:bg-cyberPink hover:text-white transition glow-pink flex items-center gap-2"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> External Portfolios
+            </a>
+          </div>
+
+          <!-- Contact Quick Bar -->
+          <div class="inline-flex flex-wrap items-center gap-4 px-5 py-3 bg-panel/85 border border-cyberCyan/30 chamfer-card font-mono text-xs sm:text-sm">
+            <button
+              type="button"
+              onclick="copyText('09158162074', 'Phone number')"
+              class="flex items-center gap-2 text-slate-200 hover:text-cyberCyan transition"
+            >
+              <i class="fa-solid fa-phone text-cyberCyan"></i>
+              <span>09158162074</span>
+              <i class="fa-regular fa-copy text-[11px] opacity-70"></i>
+            </button>
+            <span class="hidden sm:inline text-cyberCyan/40">|</span>
+            <button
+              type="button"
+              onclick="copyText('markliandperez61@gmail.com', 'Email address')"
+              class="flex items-center gap-2 text-slate-200 hover:text-cyberPink transition break-all"
+            >
+              <i class="fa-solid fa-envelope text-cyberPink"></i>
+              <span>markliandperez61@gmail.com</span>
+              <i class="fa-regular fa-copy text-[11px] opacity-70"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME ==================== -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs text-cyberPink tracking-widest uppercase mb-1">01 // SYSTEM_BIO</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            ABOUT <span class="text-cyberCyan">ME</span>
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Main Bio Panel -->
+          <div class="reveal lg:col-span-7 bg-panel/90 border border-cyberCyan/30 p-6 sm:p-8 chamfer-card relative">
+            <div class="flex items-center gap-2 font-mono text-xs text-cyberCyan mb-4">
+              <span class="w-2 h-2 bg-cyberCyan"></span>
+              <span>PROFILE_SUMMARY.TXT</span>
+            </div>
+            <p class="text-lg sm:text-xl text-slate-200 leading-relaxed">
+              Creative Website Designer with experience in <span class="text-cyberCyan font-semibold">UI/UX Design</span>,
+              <span class="text-cyberCyan font-semibold">Website Design</span>, and
+              <span class="text-cyberPink font-semibold">Design QA</span>. Skilled in designing responsive websites using
+              Duda, Figma, Framer, HTML, CSS, and React.js. Passionate about creating clean, user-friendly interfaces and delivering high-quality digital experiences.
+            </p>
+          </div>
+
+          <!-- Interactive Mini HUD Stat Cards -->
+          <div class="reveal lg:col-span-5 grid gap-4">
+            <div class="bg-panel/90 border border-cyberCyan/30 hover:border-cyberCyan p-5 chamfer-sm transition group">
+              <p class="font-mono text-[11px] text-cyberCyan uppercase tracking-widest mb-1">Core Focus</p>
+              <p class="font-display font-bold text-lg text-white group-hover:text-cyberCyan transition">
+                UI/UX &amp; Website Design
+              </p>
+            </div>
+            <div class="bg-panel/90 border border-cyberPink/30 hover:border-cyberPink p-5 chamfer-sm transition group">
+              <p class="font-mono text-[11px] text-cyberPink uppercase tracking-widest mb-1">Primary Platforms</p>
+              <p class="font-display font-bold text-lg text-white group-hover:text-cyberPink transition">
+                Duda / React.js / Figma
+              </p>
+            </div>
+            <div class="bg-panel/90 border border-cyberYellow/30 hover:border-cyberYellow p-5 chamfer-sm transition group">
+              <p class="font-mono text-[11px] text-cyberYellow uppercase tracking-widest mb-1">Quality Assurance</p>
+              <p class="font-display font-bold text-lg text-white group-hover:text-cyberYellow transition">
+                Design QA Specialist
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.5. GRAPHIC DESIGN ARCHIVE ==================== -->
+    <section id="archive" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header + Batch Image Uploader -->
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="font-mono text-xs text-cyberPink tracking-widest uppercase mb-1">03 // VISUAL_VAULT</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+              GRAPHIC DESIGN <span class="text-cyberCyan">ARCHIVE</span>
+            </h2>
+            <p class="font-mono text-xs text-slate-400 mt-2">
+              40 curated works across Sports, Gaming, Brutalism, UI/UX &amp; Branding. Click any card to inspect in full-screen lightbox.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="loadedCounter" class="font-mono text-xs px-3 py-2 bg-panel border border-cyberCyan/30 text-cyberCyan chamfer-sm">
+              40 WORKS // LIVE
+            </span>
+          </div>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="reveal flex flex-wrap gap-3 mb-10 font-mono text-xs uppercase tracking-wider">
+          <button type="button" data-archive-filter="all" class="archive-filter-tab active px-4 py-2 border border-cyberCyan/60 bg-cyberCyan/15 text-cyberCyan chamfer-sm transition">
+            ALL [40]
+          </button>
+          <button type="button" data-archive-filter="SPORTS" class="archive-filter-tab px-4 py-2 border border-white/20 text-slate-300 hover:border-cyberCyan hover:text-cyberCyan chamfer-sm transition">
+            SPORTS [12]
+          </button>
+          <button type="button" data-archive-filter="GAMING" class="archive-filter-tab px-4 py-2 border border-white/20 text-slate-300 hover:border-cyberYellow hover:text-cyberYellow chamfer-sm transition">
+            GAMING [9]
+          </button>
+          <button type="button" data-archive-filter="BRUTALISM" class="archive-filter-tab px-4 py-2 border border-white/20 text-slate-300 hover:border-cyberPink hover:text-cyberPink chamfer-sm transition">
+            BRUTALISM [3]
+          </button>
+          <button type="button" data-archive-filter="UI/UX" class="archive-filter-tab px-4 py-2 border border-white/20 text-slate-300 hover:border-emerald-400 hover:text-emerald-400 chamfer-sm transition">
+            UI/UX [7]
+          </button>
+          <button type="button" data-archive-filter="BRANDING" class="archive-filter-tab px-4 py-2 border border-white/20 text-slate-300 hover:border-amber-400 hover:text-amber-400 chamfer-sm transition">
+            BRANDING [9]
+          </button>
+        </div>
+
+        <!-- Dynamic Archive Grid (rendered via JS) -->
+        <div id="archiveGrid" class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Full-Screen Lightbox Modal -->
+    <div id="lightboxModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-obsidian/95 backdrop-blur-md p-4 sm:p-6">
+      <div class="relative w-full max-w-4xl bg-panel border border-cyberCyan/50 chamfer-card glow-cyan overflow-hidden">
+        <!-- Lightbox Top Bar -->
+        <div class="flex items-center justify-between px-5 py-3 border-b border-white/10 bg-obsidian/80">
+          <div class="flex items-center gap-3">
+            <span id="lightboxBadge" class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-sm border"></span>
+            <span id="lightboxFilename" class="font-mono text-xs text-slate-400"></span>
+          </div>
+          <button
+            type="button"
+            onclick="closeLightbox()"
+            aria-label="Close lightbox"
+            class="w-8 h-8 flex items-center justify-center border border-cyberPink/60 text-cyberPink hover:bg-cyberPink hover:text-white chamfer-sm transition"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Lightbox Media Area -->
+        <div id="lightboxMedia" class="w-full max-h-[65vh] bg-obsidian flex items-center justify-center overflow-hidden p-4"></div>
+
+        <!-- Lightbox Details -->
+        <div class="p-5 sm:p-6 border-t border-white/10">
+          <div>
+            <h3 id="lightboxTitle" class="font-display text-xl sm:text-2xl font-bold text-white"></h3>
+            <p id="lightboxDesc" class="text-slate-300 text-sm sm:text-base mt-1"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 4. SKILLS & TECH ARSENAL ==================== -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-8">
+          <p class="font-mono text-xs text-cyberPink tracking-widest uppercase mb-1">03 // TECH_ARSENAL</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            SKILLS &amp; <span class="text-cyberCyan">TOOLS</span>
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="reveal flex flex-wrap gap-3 mb-10 font-mono text-xs uppercase tracking-wider">
+          <button type="button" data-filter="all" class="filter-tab active px-4 py-2 border border-white/20 text-slate-300 chamfer-sm transition">
+            All
+          </button>
+          <button type="button" data-filter="design" class="filter-tab px-4 py-2 border border-white/20 text-slate-300 chamfer-sm transition">
+            Design &amp; Prototyping
+          </button>
+          <button type="button" data-filter="platforms" class="filter-tab px-4 py-2 border border-white/20 text-slate-300 chamfer-sm transition">
+            Platforms
+          </button>
+          <button type="button" data-filter="dev" class="filter-tab px-4 py-2 border border-white/20 text-slate-300 chamfer-sm transition">
+            Web &amp; Code / Tools
+          </button>
+        </div>
+
+        <!-- Skills Grid -->
+        <div id="skillsGrid" class="reveal grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <!-- Design & Prototyping -->
+          <div class="skill-card bg-panel/90 border border-cyberPink/35 hover:border-cyberPink p-5 chamfer-sm transition hover:glow-pink flex items-center gap-3.5" data-category="design">
+            <i class="fa-brands fa-figma text-2xl text-cyberPink"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">Figma</p>
+              <p class="font-mono text-[10px] text-slate-400">UI / Prototyping</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberPink/35 hover:border-cyberPink p-5 chamfer-sm transition hover:glow-pink flex items-center gap-3.5" data-category="design">
+            <i class="fa-solid fa-layer-group text-2xl text-cyberPink"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">Framer</p>
+              <p class="font-mono text-[10px] text-slate-400">Interactive Design</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberPink/35 hover:border-cyberPink p-5 chamfer-sm transition hover:glow-pink flex items-center gap-3.5" data-category="design">
+            <i class="fa-solid fa-image text-2xl text-cyberPink"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">Adobe Photoshop</p>
+              <p class="font-mono text-[10px] text-slate-400">Graphics &amp; Editing</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberPink/35 hover:border-cyberPink p-5 chamfer-sm transition hover:glow-pink flex items-center gap-3.5" data-category="design">
+            <i class="fa-solid fa-palette text-2xl text-cyberPink"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">Canva</p>
+              <p class="font-mono text-[10px] text-slate-400">Marketing Graphics</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberPink/35 hover:border-cyberPink p-5 chamfer-sm transition hover:glow-pink flex items-center gap-3.5" data-category="design">
+            <i class="fa-solid fa-wand-magic-sparkles text-2xl text-cyberPink"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">Lovable AI</p>
+              <p class="font-mono text-[10px] text-slate-400">AI-Assisted Design</p>
+            </div>
+          </div>
+
+          <!-- Platforms -->
+          <div class="skill-card bg-panel/90 border border-cyberYellow/35 hover:border-cyberYellow p-5 chamfer-sm transition hover:glow-yellow flex items-center gap-3.5" data-category="platforms">
+            <i class="fa-solid fa-globe text-2xl text-cyberYellow"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">Duda</p>
+              <p class="font-mono text-[10px] text-slate-400">Web Platform &amp; QA</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberYellow/35 hover:border-cyberYellow p-5 chamfer-sm transition hover:glow-yellow flex items-center gap-3.5" data-category="platforms">
+            <i class="fa-brands fa-wix text-2xl text-cyberYellow"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">WIX</p>
+              <p class="font-mono text-[10px] text-slate-400">Website Builder</p>
+            </div>
+          </div>
+
+          <!-- Development & Tools -->
+          <div class="skill-card bg-panel/90 border border-cyberCyan/35 hover:border-cyberCyan p-5 chamfer-sm transition hover:glow-cyan flex items-center gap-3.5" data-category="dev">
+            <i class="fa-brands fa-react text-2xl text-cyberCyan"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">React.js</p>
+              <p class="font-mono text-[10px] text-slate-400">Front-End Library</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberCyan/35 hover:border-cyberCyan p-5 chamfer-sm transition hover:glow-cyan flex items-center gap-3.5" data-category="dev">
+            <i class="fa-brands fa-html5 text-2xl text-cyberCyan"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">HTML</p>
+              <p class="font-mono text-[10px] text-slate-400">Markup Language</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberCyan/35 hover:border-cyberCyan p-5 chamfer-sm transition hover:glow-cyan flex items-center gap-3.5" data-category="dev">
+            <i class="fa-brands fa-css3-alt text-2xl text-cyberCyan"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">CSS</p>
+              <p class="font-mono text-[10px] text-slate-400">Styling &amp; Layout</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberCyan/35 hover:border-cyberCyan p-5 chamfer-sm transition hover:glow-cyan flex items-center gap-3.5" data-category="dev">
+            <i class="fa-solid fa-code text-2xl text-cyberCyan"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">C#</p>
+              <p class="font-mono text-[10px] text-slate-400">Programming</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberCyan/35 hover:border-cyberCyan p-5 chamfer-sm transition hover:glow-cyan flex items-center gap-3.5" data-category="dev">
+            <i class="fa-brands fa-android text-2xl text-cyberCyan"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">Android Studio</p>
+              <p class="font-mono text-[10px] text-slate-400">Mobile IDE</p>
+            </div>
+          </div>
+
+          <div class="skill-card bg-panel/90 border border-cyberCyan/35 hover:border-cyberCyan p-5 chamfer-sm transition hover:glow-cyan flex items-center gap-3.5" data-category="dev">
+            <i class="fa-brands fa-github text-2xl text-cyberCyan"></i>
+            <div>
+              <p class="font-display text-sm font-bold text-white">GitHub</p>
+              <p class="font-mono text-[10px] text-slate-400">Version Control</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. EDUCATION ==================== -->
+    <section id="education" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs text-cyberPink tracking-widest uppercase mb-1">04 // ACADEMIC_RECORDS</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            EDU<span class="text-cyberCyan">CATION</span>
+          </h2>
+        </div>
+
+        <div class="reveal grid sm:grid-cols-2 gap-6">
+          <div class="bg-panel/90 border border-cyberCyan/40 p-6 chamfer-card hover:glow-cyan transition">
+            <span class="font-mono text-xs text-cyberCyan">2020 – 2024</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">STI College Global City</h3>
+            <p class="text-slate-300 mt-1">Bachelor of Science in Information Technology</p>
+          </div>
+
+          <div class="bg-panel/90 border border-cyberPink/40 p-6 chamfer-card hover:glow-pink transition">
+            <span class="font-mono text-xs text-cyberPink">2018 – 2020</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">STI College Global City</h3>
+            <p class="text-slate-300 mt-1">Information Technology Senior High</p>
+          </div>
+
+          <div class="bg-panel/90 border border-cyberYellow/35 p-6 chamfer-card hover:glow-yellow transition">
+            <span class="font-mono text-xs text-cyberYellow">2014 – 2018</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">San Joaquin-Kalawaan High School</h3>
+            <p class="text-slate-400 mt-1 font-mono text-xs uppercase">Secondary Education</p>
+          </div>
+
+          <div class="bg-panel/90 border border-white/20 p-6 chamfer-card hover:border-cyberCyan/50 transition">
+            <span class="font-mono text-xs text-slate-400">2008 – 2014</span>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-white mt-1">Kalawaan Elementary School</h3>
+            <p class="text-slate-400 mt-1 font-mono text-xs uppercase">Primary Education</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EXTERNAL PORTFOLIOS ==================== -->
+    <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs text-cyberPink tracking-widest uppercase mb-1">05 // EXTERNAL_ARCHIVES</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            PORTFOLIO <span class="text-cyberCyan">LINKS</span>
+          </h2>
+        </div>
+
+        <div class="reveal grid md:grid-cols-2 gap-6">
+          <!-- Behance Card -->
+          <a
+            href="https://www.behance.net/Marklian"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-panel/90 border border-cyberCyan/40 hover:border-cyberCyan p-7 chamfer-card transition hover:glow-cyan flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-cyberCyan">// BEHANCE_TERMINAL</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-cyberCyan group-hover:translate-x-1 group-hover:-translate-y-1 transition"></i>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <i class="fa-brands fa-behance text-3xl text-cyberCyan"></i>
+                <h3 class="font-display text-2xl font-bold text-white">Behance Portfolio</h3>
+              </div>
+              <p class="text-slate-300 text-lg">UI/UX &amp; Graphic Design Showcase</p>
+            </div>
+            <p class="font-mono text-xs text-cyberCyan/80 mt-6 break-all">
+              https://www.behance.net/Marklian
+            </p>
+          </a>
+
+          <!-- Wix Card -->
+          <a
+            href="https://marklianperez13.wixsite.com/lian"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group bg-panel/90 border border-cyberPink/40 hover:border-cyberPink p-7 chamfer-card transition hover:glow-pink flex flex-col justify-between"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-xs text-cyberPink">// WIX_ARCHIVE</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-cyberPink group-hover:translate-x-1 group-hover:-translate-y-1 transition"></i>
+              </div>
+              <div class="flex items-center gap-3 mb-3">
+                <i class="fa-brands fa-wix text-3xl text-cyberPink"></i>
+                <h3 class="font-display text-2xl font-bold text-white">Wix Portfolio</h3>
+              </div>
+              <p class="text-slate-300 text-lg">Web Design Archive</p>
+            </div>
+            <p class="font-mono text-xs text-cyberPink/80 mt-6 break-all">
+              https://marklianperez13.wixsite.com/lian
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. REFERENCES ==================== -->
+    <section id="references" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-8">
+          <p class="font-mono text-xs text-cyberPink tracking-widest uppercase mb-1">06 // VERIFICATION_NODES</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            REFER<span class="text-cyberCyan">ENCES</span>
+          </h2>
+        </div>
+
+        <div class="reveal grid sm:grid-cols-2 gap-6">
+          <div class="bg-panel/90 border border-cyberCyan/35 p-6 chamfer-card flex items-start justify-between gap-4">
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">Khelly Rose Libed</h3>
+              <p class="font-mono text-xs text-cyberCyan uppercase mt-0.5 mb-3">Quality Engineer</p>
+              <button
+                type="button"
+                onclick="copyText('09951203547', 'Reference phone number')"
+                class="font-mono text-sm text-slate-300 hover:text-cyberCyan flex items-center gap-2 transition"
+              >
+                <i class="fa-solid fa-phone text-cyberCyan text-xs"></i>
+                <span>09951203547</span>
+              </button>
+            </div>
+            <i class="fa-solid fa-user-check text-2xl text-cyberCyan/40"></i>
+          </div>
+
+          <div class="bg-panel/90 border border-cyberPink/35 p-6 chamfer-card flex items-start justify-between gap-4">
+            <div>
+              <h3 class="font-display text-lg font-bold text-white">Lester John Somosa</h3>
+              <p class="font-mono text-xs text-cyberPink uppercase mt-0.5 mb-3">Project Manager</p>
+              <button
+                type="button"
+                onclick="copyText('0927-287-2523', 'Reference phone number')"
+                class="font-mono text-sm text-slate-300 hover:text-cyberPink flex items-center gap-2 transition"
+              >
+                <i class="fa-solid fa-phone text-cyberPink text-xs"></i>
+                <span>0927-287-2523</span>
+              </button>
+            </div>
+            <i class="fa-solid fa-user-tie text-2xl text-cyberPink/40"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT & FOOTER ==================== -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-10">
+          <p class="font-mono text-xs text-cyberPink tracking-widest uppercase mb-1">07 // ESTABLISH_LINK</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            CON<span class="text-cyberCyan">TACT</span>
+          </h2>
+        </div>
+
+        <div class="reveal grid lg:grid-cols-12 gap-8">
+          <!-- Direct Contact Panel -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-panel/90 border border-cyberCyan/40 p-6 chamfer-card">
+              <p class="font-mono text-xs text-cyberCyan uppercase mb-2">Direct Email</p>
+              <div class="flex items-center justify-between gap-3">
+                <a href="mailto:markliandperez61@gmail.com" class="font-mono text-sm text-white hover:text-cyberCyan break-all">
+                  markliandperez61@gmail.com
+                </a>
+                <button
+                  type="button"
+                  onclick="copyText('markliandperez61@gmail.com', 'Email address')"
+                  class="px-3 py-1.5 border border-cyberCyan/50 text-cyberCyan hover:bg-cyberCyan hover:text-obsidian font-mono text-xs chamfer-sm transition shrink-0"
+                >
+                  COPY
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-panel/90 border border-cyberPink/40 p-6 chamfer-card">
+              <p class="font-mono text-xs text-cyberPink uppercase mb-2">Direct Phone</p>
+              <div class="flex items-center justify-between gap-3">
+                <a href="tel:09158162074" class="font-mono text-sm text-white hover:text-cyberPink">
+                  09158162074
+                </a>
+                <button
+                  type="button"
+                  onclick="copyText('09158162074', 'Phone number')"
+                  class="px-3 py-1.5 border border-cyberPink/50 text-cyberPink hover:bg-cyberPink hover:text-white font-mono text-xs chamfer-sm transition shrink-0"
+                >
+                  COPY
+                </button>
+              </div>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+              <a
+                href="https://www.behance.net/Marklian"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-3 bg-panel border border-cyberCyan/40 hover:border-cyberCyan text-cyberCyan font-mono text-xs uppercase chamfer-sm transition"
+              >
+                <i class="fa-brands fa-behance mr-1.5"></i>Behance
+              </a>
+              <a
+                href="https://marklianperez13.wixsite.com/lian"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 text-center py-3 bg-panel border border-cyberPink/40 hover:border-cyberPink text-cyberPink font-mono text-xs uppercase chamfer-sm transition"
+              >
+                <i class="fa-brands fa-wix mr-1.5"></i>Wix Site
+              </a>
+            </div>
+          </div>
+
+          <!-- Front-End Contact Form -->
+          <div class="lg:col-span-7 bg-panel/90 border border-cyberCyan/30 p-6 sm:p-8 chamfer-card">
+            <p class="font-mono text-xs text-cyberYellow uppercase tracking-widest mb-4">
+              &gt;_ TRANSMIT_MESSAGE.EXE
+            </p>
+            <form id="contactForm" class="space-y-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block font-mono text-xs text-slate-400 uppercase mb-1.5">Name</label>
+                  <input
+                    id="name"
+                    type="text"
+                    required
+                    placeholder="Your Name"
+                    class="w-full bg-obsidian border border-white/15 focus:border-cyberCyan outline-none px-4 py-3 text-white font-body text-base chamfer-sm transition"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block font-mono text-xs text-slate-400 uppercase mb-1.5">Email</label>
+                  <input
+                    id="email"
+                    type="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full bg-obsidian border border-white/15 focus:border-cyberCyan outline-none px-4 py-3 text-white font-body text-base chamfer-sm transition"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="message" class="block font-mono text-xs text-slate-400 uppercase mb-1.5">Message</label>
+                <textarea
+                  id="message"
+                  rows="4"
+                  required
+                  placeholder="Write your message here..."
+                  class="w-full bg-obsidian border border-white/15 focus:border-cyberCyan outline-none px-4 py-3 text-white font-body text-base chamfer-sm transition resize-none"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="chamfer-btn px-8 py-3 bg-cyberCyan text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-widest hover:bg-white transition glow-cyan"
+              >
+                <i class="fa-solid fa-paper-plane mr-2"></i>Send Transmission
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-cyberCyan/20 bg-panel/80 py-6 px-4 text-center">
+    <p class="font-mono text-xs text-slate-400">
+      &copy; 2026 Mark Lian D. Perez <span class="text-cyberCyan">//</span> Built with Cyberpunk HUD Interface
+    </p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    class="fixed bottom-6 right-6 z-50 bg-panel border border-cyberCyan px-5 py-3 chamfer-sm glow-cyan font-mono text-xs text-cyberCyan flex items-center gap-2.5"
+  >
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    // Copy to clipboard helper using execCommand for broad iframe compatibility
+    function copyText(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied: ${text}`);
+      } catch (err) {
+        showToast('Unable to copy text.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // CRT Scanlines Toggle
+    const scanlinesEl = document.getElementById('scanlines');
+    const scanlineToggle = document.getElementById('scanlineToggle');
+    const scanlineLabel = document.getElementById('scanlineLabel');
+    let crtOn = true;
+
+    scanlineToggle.addEventListener('click', () => {
+      crtOn = !crtOn;
+      scanlinesEl.classList.toggle('off', !crtOn);
+      scanlineLabel.textContent = crtOn ? 'CRT: ON' : 'CRT: OFF';
+      showToast(crtOn ? 'CRT Scanlines Enabled' : 'CRT Scanlines Disabled');
+    });
+
+    // Mobile Menu Drawer Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Skills Category Filter
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const skillCards = document.querySelectorAll('.skill-card');
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.getAttribute('data-filter');
+
+        skillCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Contact Form Submit Feedback
+    const contactForm = document.getElementById('contactForm');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      showToast(`TRANSMISSION RECEIVED // Thank you, ${name || 'User'}!`);
+      contactForm.reset();
+    });
+
+    // IntersectionObserver for Scroll Reveal Animations
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Active Section Highlighting in Navbar
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // ==================== GRAPHIC DESIGN ARCHIVE ====================
+    const archiveProjects = [
+      {
+        id: 1,
+        title: 'Anthony Davis — #3 Lakers Stats',
+        category: 'SPORTS',
+        filename: 'Anthony Davis.jpg',
+        desc: 'Minimalist sports stat poster for Anthony Davis (Los Angeles Lakers, 2023–24 season averages: 24.7 PTS, 12.6 REB, 3.5 AST) with metallic number outline.',
+        accent: '#fcee0a',
+        bg1: '#d98a16',
+        bg2: '#1b1629',
+        tagText: '24.7 PTS · 12.6 REB · 3.5 AST',
+        glyph: '#3'
+      },
+      {
+        id: 2,
+        title: 'Virat Kohli — The King',
+        category: 'SPORTS',
+        filename: 'Artboard 1.jpg',
+        desc: 'Atmospheric cricket tribute poster featuring Virat Kohli, Indian flag, moonlit stadium backdrop, and career test stats.',
+        accent: '#00f0ff',
+        bg1: '#1e293b',
+        bg2: '#0b1220',
+        tagText: 'MATCH 119 · RUNS 9145',
+        glyph: '#18'
+      },
+      {
+        id: 3,
+        title: 'Max Verstappen — Red Bull F1',
+        category: 'SPORTS',
+        filename: 'f1.jpg',
+        desc: 'Night-race Formula 1 manipulation featuring Red Bull Racing helmet, neon cyan rim lighting, and F1 car on track.',
+        accent: '#00f0ff',
+        bg1: '#072433',
+        bg2: '#05050a',
+        tagText: 'RED BULL · F1 NIGHT RACE',
+        glyph: 'F1'
+      },
+      {
+        id: 4,
+        title: 'Bruno Mars — Finesse (Brutalism)',
+        category: 'BRUTALISM',
+        filename: 'Bruno Mars Brutalism.jpg',
+        desc: 'High-contrast brutalist music poster with distressed grunge textures, electric guitar cutout, halftone portraits, and tracklist.',
+        accent: '#ff0055',
+        bg1: '#2a0812',
+        bg2: '#09090d',
+        tagText: 'BRUTALIST · TRACKLIST POSTER',
+        glyph: '24K'
+      },
+      {
+        id: 5,
+        title: 'Derrick Rose — The MVP (Brutalism)',
+        category: 'BRUTALISM',
+        filename: 'Derick Rose Brutalism.jpg',
+        desc: 'Raw brutalist Chicago Bulls tribute poster celebrating Derrick Rose\'s 2011 MVP award with halftone photography and typography.',
+        accent: '#ff0055',
+        bg1: '#3b0b11',
+        bg2: '#0a0a0d',
+        tagText: '5.3.2011 · YOUNGEST MVP',
+        glyph: 'MVP'
+      },
+      {
+        id: 6,
+        title: 'KEY11 — Sports Campaign',
+        category: 'GAMING',
+        filename: 'Artboard 2.jpg',
+        desc: 'High-energy sportsbook promotional banner showcasing mobile UI, football and cricket action, and stadium lighting.',
+        accent: '#fcee0a',
+        bg1: '#0c356a',
+        bg2: '#1a4314',
+        tagText: 'KEY11 · SPORTSBOOK PROMO',
+        glyph: 'K11'
+      },
+      {
+        id: 7,
+        title: 'KEY11 — New Game Release',
+        category: 'GAMING',
+        filename: 'Artboard 3.jpg',
+        desc: 'Vibrant slot game launch graphic featuring a skateboarding rabbit mascot, mobile app preview, and game grid thumbnails.',
+        accent: '#fcee0a',
+        bg1: '#5c3d15',
+        bg2: '#1d1208',
+        tagText: 'NEW GAME · PLAY NOW',
+        glyph: 'NEW'
+      },
+      {
+        id: 8,
+        title: 'KEY11 — More Games to Play',
+        category: 'GAMING',
+        filename: 'Artboard 4.jpg',
+        desc: 'Colorful festive promotional creative with 3D dragon characters, disco balls, and glowing arcade typography.',
+        accent: '#fcee0a',
+        bg1: '#4c1d95',
+        bg2: '#1e1b4b',
+        tagText: 'ARCADE · FESTIVE PROMO',
+        glyph: 'WIN'
+      },
+      {
+        id: 9,
+        title: 'Bingo — 100% New Release',
+        category: 'GAMING',
+        filename: 'biingoo.jpg',
+        desc: 'Isometric bingo game launch graphic with glowing hexagonal grid, gold coins, and retro pixel loading bar.',
+        accent: '#fcee0a',
+        bg1: '#27272a',
+        bg2: '#09090b',
+        tagText: 'LOADING 100% · BINGO',
+        glyph: 'B!'
+      },
+      {
+        id: 10,
+        title: '4 Hot Bingo Games Promo',
+        category: 'GAMING',
+        filename: 'e.jpg',
+        desc: 'Multi-game promotional collage highlighting Jackpot Bingo, Fortune Bingo, Go Goal Bingo, and iRich Bingo.',
+        accent: '#fcee0a',
+        bg1: '#6b21a8',
+        bg2: '#1e1b4b',
+        tagText: '4 HOT BINGO GAMES',
+        glyph: '4X'
+      },
+      {
+        id: 11,
+        title: 'Cristiano Ronaldo — Sky Legend Poster',
+        category: 'SPORTS',
+        filename: 'Ronaldo.jpg',
+        desc: 'Amber sunset clouds, Real Madrid & Portugal composite with glowing signature.',
+        accent: '#f59e0b',
+        bg1: '#c2410c',
+        bg2: '#1e1b4b',
+        tagText: 'CR7 · SKY LEGEND',
+        glyph: 'CR7'
+      },
+      {
+        id: 12,
+        title: 'Stephen Curry — 4x NBA Champion',
+        category: 'SPORTS',
+        filename: 'Stephen Curry.jpg',
+        desc: 'Electric royal blue & gold Warriors #30 Chase Center collage.',
+        accent: '#fcee0a',
+        bg1: '#1d4ed8',
+        bg2: '#0f172a',
+        tagText: '4X CHAMPION · #30',
+        glyph: '#30'
+      },
+      {
+        id: 13,
+        title: 'Virat Kohli — Stadium Floodlights #18',
+        category: 'SPORTS',
+        filename: 'Untitled-1_KOHLI.jpg',
+        desc: 'Amber/gold outlined typography, misty stadium pitch, #18.',
+        accent: '#fbbf24',
+        bg1: '#92400e',
+        bg2: '#0c0a09',
+        tagText: 'FLOODLIGHTS · #18',
+        glyph: '#18'
+      },
+      {
+        id: 14,
+        title: 'Virat Kohli — India International Team',
+        category: 'SPORTS',
+        filename: 'VIRATKOHLI.jpg',
+        desc: 'Gritty white/blue grid editorial poster, vertical text, MRF Test jersey.',
+        accent: '#2563eb',
+        bg1: '#e2e8f0',
+        bg2: '#1e3a8a',
+        tagText: 'INDIA · MRF TEST JERSEY',
+        glyph: 'IND'
+      },
+      {
+        id: 15,
+        title: 'Ja Morant — Memphis Grizzlies #12',
+        category: 'SPORTS',
+        filename: 'Ja Morant.jpg',
+        desc: 'Fiery orange halftone scanlines, light blue jersey, grizzly bear backdrop.',
+        accent: '#38bdf8',
+        bg1: '#ea580c',
+        bg2: '#431407',
+        tagText: 'GRIZZLIES · #12',
+        glyph: '#12'
+      },
+      {
+        id: 16,
+        title: 'Jacob Bethell — England Split Collage',
+        category: 'SPORTS',
+        filename: 'jacob1.jpg',
+        desc: 'Vibrant purple duotone, split-panel grid with stacked ENGLAND typography.',
+        accent: '#c084fc',
+        bg1: '#6d28d9',
+        bg2: '#1e1b4b',
+        tagText: 'ENGLAND · SPLIT GRID',
+        glyph: 'ENG'
+      },
+      {
+        id: 17,
+        title: 'Jacob Bethell — England Flag Edition',
+        category: 'SPORTS',
+        filename: 'jacob2.jpg',
+        desc: "Blue/red/white St George's flag, London skyline, cricket action cutout.",
+        accent: '#ef4444',
+        bg1: '#1e40af',
+        bg2: '#0f172a',
+        tagText: "ST GEORGE'S FLAG · LONDON",
+        glyph: 'JB'
+      },
+      {
+        id: 18,
+        title: 'Kane Williamson — #22 Double Exposure',
+        category: 'SPORTS',
+        filename: 'KANE.jpg',
+        desc: 'Warm golden mountain landscape, trophy silhouette, glowing signature.',
+        accent: '#fde047',
+        bg1: '#a16207',
+        bg2: '#1c1917',
+        tagText: 'KW22 · DOUBLE EXPOSURE',
+        glyph: '#22'
+      },
+      {
+        id: 19,
+        title: 'LeBron James — Los Angeles Lakers #23',
+        category: 'SPORTS',
+        filename: 'Lebron James.jpg',
+        desc: 'Purple-to-orange gradient, bold yellow #23 Lakers triple-pose collage.',
+        accent: '#fcee0a',
+        bg1: '#6b21a8',
+        bg2: '#ea580c',
+        tagText: 'LAKERS · KING JAMES #23',
+        glyph: '#23'
+      },
+      {
+        id: 20,
+        title: 'Gekko — Valorant Brutalism Poster',
+        category: 'BRUTALISM',
+        filename: 'Gekkovalo.jpg',
+        desc: 'Distressed charcoal/yellow grunge brutalist layout, halftone panels, "HEY, GG Y\'ALL".',
+        accent: '#fcee0a',
+        bg1: '#27272a',
+        bg2: '#09090b',
+        tagText: "HEY, GG Y'ALL · VALORANT",
+        glyph: 'GG'
+      },
+      {
+        id: 21,
+        title: 'Chamber — Valorant Split-Panel Poster',
+        category: 'GAMING',
+        filename: 'CHAMBER.jpg',
+        desc: 'Multi-panel Valorant sentinel layout featuring cobalt blue & gold accents, stacked typography, and "YOU WANT TO PLAY? LET\'S PLAY".',
+        accent: '#3b82f6',
+        bg1: '#0f172a',
+        bg2: '#1e3a8a',
+        tagText: "VALORANT · LET'S PLAY",
+        glyph: 'CH'
+      },
+      {
+        id: 22,
+        title: 'Gekko — Valorant Neon Collage',
+        category: 'GAMING',
+        filename: 'gekko.jpg',
+        desc: 'Deep violet and neon lime split-panel initiator poster featuring Wingman, Thrash, and "WACHALE GUEY MY CREW IS COMING THROUGH".',
+        accent: '#bef264',
+        bg1: '#2e1065',
+        bg2: '#1e1b4b',
+        tagText: 'GEKKO · INITIATOR CREW',
+        glyph: 'GK'
+      },
+      {
+        id: 23,
+        title: 'Raze — Valorant Duelist Edition',
+        category: 'GAMING',
+        filename: 'raze.jpg',
+        desc: 'High-energy orange Valorant duelist poster with crumpled-paper V emblem, spray-paint splatters, graffiti tags, and Boom Bot.',
+        accent: '#fb923c',
+        bg1: '#ea580c',
+        bg2: '#431407',
+        tagText: 'DUELIST · BOOM BOT',
+        glyph: 'RZ'
+      },
+      {
+        id: 24,
+        title: 'Sova — Valorant Hunter Editorial',
+        category: 'GAMING',
+        filename: 'SOVA.jpg',
+        desc: 'Clean cream, navy, and crimson editorial poster featuring repeated typography, ability icons, and "I AM THE HUNTER".',
+        accent: '#ef4444',
+        bg1: '#1e293b',
+        bg2: '#7f1d1d',
+        tagText: 'VALORANT · THE HUNTER',
+        glyph: 'SV'
+      },
+      {
+        id: 25,
+        title: 'Admin Dashboard — Analytics UI',
+        category: 'UI/UX',
+        filename: 'admin.jpg',
+        desc: 'Clean wellness business analytics dashboard featuring overall rating (4.8), review bar charts (5,321), satisfaction meter (92%), bookings, and income tracking.',
+        accent: '#34d399',
+        bg1: '#14532d',
+        bg2: '#0f172a',
+        tagText: 'DASHBOARD UI · 4.8 RATING',
+        glyph: 'UI'
+      },
+      {
+        id: 26,
+        title: 'SpaVibe — Luxury Beach Resort Web',
+        category: 'UI/UX',
+        filename: 'Dell XPS.jpg',
+        desc: 'Moody luxury resort website concept ("Relax and rejuvenate at SpaVibe luxury by the beach") showcased on a Dell XPS mockup.',
+        accent: '#2dd4bf',
+        bg1: '#0f172a',
+        bg2: '#134e4a',
+        tagText: 'WEB DESIGN · LUXURY SPA',
+        glyph: 'SP'
+      },
+      {
+        id: 27,
+        title: 'Time to Travel — Mt. Mayon ATV Web',
+        category: 'UI/UX',
+        filename: 'MacBook Air (2022).jpg',
+        desc: 'Adventure tourism landing page spotlighting Mt. Mayon ATV tours in Legazpi, Albay with vibrant lime call-to-action accents.',
+        accent: '#4ade80',
+        bg1: '#14532d',
+        bg2: '#1e293b',
+        tagText: 'TRAVEL WEB · MT. MAYON',
+        glyph: 'TV'
+      },
+      {
+        id: 28,
+        title: 'Nike 2024 Collections — E-Commerce UI',
+        category: 'UI/UX',
+        filename: 'Nike.jpg',
+        desc: 'Bold crimson-to-obsidian sneaker storefront concept featuring floating product spotlight, interactive carousel controls, and minimal navigation.',
+        accent: '#fb7185',
+        bg1: '#7f1d1d',
+        bg2: '#05050a',
+        tagText: 'E-COMMERCE · NIKE 2024',
+        glyph: 'NK'
+      },
+      {
+        id: 29,
+        title: 'Solar Solutions — Clean Energy Landing',
+        category: 'UI/UX',
+        filename: 'Solar Solutionm.jpg',
+        desc: 'Dark navy and gold residential solar website hero ("Power Your Home with Clean Solar Energy") with dual conversion CTAs.',
+        accent: '#facc15',
+        bg1: '#1e3a5f',
+        bg2: '#0f172a',
+        tagText: 'LANDING PAGE · SOLAR',
+        glyph: 'SS'
+      },
+      {
+        id: 30,
+        title: 'SunPeak Solar — Modern Energy Web',
+        category: 'UI/UX',
+        filename: 'SunPeak.jpg',
+        desc: 'Refined solar company web design featuring a crisp white navigation header, residential hero imagery, and key metrics bar (2,400+ systems, 62 MW, 4.9 rating).',
+        accent: '#f59e0b',
+        bg1: '#1e293b',
+        bg2: '#334155',
+        tagText: 'SUNPEAK · 2,400+ SYSTEMS',
+        glyph: 'SP'
+      },
+      {
+        id: 31,
+        title: 'K&L Creative Studio — Agency Web',
+        category: 'UI/UX',
+        filename: 'a.jpg',
+        desc: 'Modern creative agency hero ("Designs that help businesses grow.") with obsidian-to-violet gradient lighting and floating UI mockup showcase.',
+        accent: '#a78bfa',
+        bg1: '#4c1d95',
+        bg2: '#05050a',
+        tagText: 'AGENCY WEB · K&L STUDIO',
+        glyph: 'KL'
+      },
+      {
+        id: 32,
+        title: 'HealthyFood — Chicken Teriyaki Pouch',
+        category: 'BRANDING',
+        filename: 'Chicken Teriyaki mockup.png',
+        desc: 'Stand-up pouch food packaging design for HealthyFood Natural Made Homestyle Chicken Teriyaki (300g, High Protein) with earthy olive green and amber accents.',
+        accent: '#d97706',
+        bg1: '#365314',
+        bg2: '#1a2e05',
+        tagText: 'PACKAGING · 300G POUCH',
+        glyph: 'HF'
+      },
+      {
+        id: 33,
+        title: 'NatureRoast — Arabica Coffee Pouch',
+        category: 'BRANDING',
+        filename: 'Arabica Mock up.jpg',
+        desc: 'Premium coffee bag packaging for NatureRoast Coffee Co. (Medium Roast, 100% Arabica, 250g) featuring botanical line-art illustration and deep navy branding.',
+        accent: '#cbd5e1',
+        bg1: '#0f172a',
+        bg2: '#1e293b',
+        tagText: 'PACKAGING · 250G ARABICA',
+        glyph: 'NR'
+      },
+      {
+        id: 34,
+        title: 'Brew Coffee Co. — Highway Billboard',
+        category: 'BRANDING',
+        filename: 'Highway billboard mockup_2.jpg',
+        desc: 'Large-format outdoor advertising billboard ("Good Coffee, Better Days") featuring textured brush transitions, brand cup showcase, and social links.',
+        accent: '#fde68a',
+        bg1: '#78350f',
+        bg2: '#1e293b',
+        tagText: 'BILLBOARD · OOH CAMPAIGN',
+        glyph: 'BC'
+      },
+      {
+        id: 35,
+        title: 'Brew Coffee Co. — Navy & Gold Cup',
+        category: 'BRANDING',
+        filename: 'cup.png',
+        desc: 'Matte navy takeaway coffee cup mockup featuring gold foil typography, steaming coffee bean icon, and double metallic base stripes.',
+        accent: '#eab308',
+        bg1: '#0f172a',
+        bg2: '#020617',
+        tagText: 'MERCH · NAVY EDITION CUP',
+        glyph: 'BC'
+      },
+      {
+        id: 36,
+        title: 'Brew Coffee Co. — Cream Edition Cup',
+        category: 'BRANDING',
+        filename: 'CUO.png',
+        desc: 'Minimalist textured cream paper cup mockup for Brew Coffee Co. (Est. 2024) with espresso-brown typography and "Fuel your day." script.',
+        accent: '#d6d3d1',
+        bg1: '#451a03',
+        bg2: '#1c1917',
+        tagText: 'MERCH · CREAM EDITION CUP',
+        glyph: 'BC'
+      },
+      {
+        id: 37,
+        title: 'Momentum — Forest Green Cap',
+        category: 'BRANDING',
+        filename: 'Cap DESIGN_2.jpg',
+        desc: 'Two-tone cream and forest green dad cap mockup with interlocking NPM monogram and illustrated mountain range side embroidery.',
+        accent: '#22c55e',
+        bg1: '#14532d',
+        bg2: '#052e16',
+        tagText: 'APPAREL · MOMENTUM CAP',
+        glyph: 'NP'
+      },
+      {
+        id: 38,
+        title: 'Keep Moving Forward — Navy Cap',
+        category: 'BRANDING',
+        filename: 'Cap Design 4_2.jpg',
+        desc: 'Cream and navy structured cap design featuring bold "KEEP MOVING FORWARD" front typography and embroidered NP side monogram.',
+        accent: '#60a5fa',
+        bg1: '#1e3a8a',
+        bg2: '#0f172a',
+        tagText: 'APPAREL · FORWARD CAP',
+        glyph: 'NP'
+      },
+      {
+        id: 39,
+        title: 'Minimalist NP — Khaki & Navy Cap',
+        category: 'BRANDING',
+        filename: 'Design 3_2.jpg',
+        desc: 'Clean minimalist khaki and navy cap design defined by parallel front divider bars, slim horizontal accents, and crisp NP side logo.',
+        accent: '#94a3b8',
+        bg1: '#44403c',
+        bg2: '#1e293b',
+        tagText: 'APPAREL · MINIMALIST CAP',
+        glyph: 'NP'
+      },
+      {
+        id: 40,
+        title: 'Momentum — Dual Stripe Navy Cap',
+        category: 'BRANDING',
+        filename: 'Cap design 2_2.jpg',
+        desc: 'Cream and deep navy Momentum cap featuring the signature NPM crest and athletic dual-stripe side panel detailing.',
+        accent: '#38bdf8',
+        bg1: '#172554',
+        bg2: '#0f172a',
+        tagText: 'APPAREL · DUAL STRIPE CAP',
+        glyph: 'NP'
+      }
+    ];
+
+    const loadedImages = {};
+    let currentArchiveFilter = 'all';
+
+    function getProjectImageSrc(project) {
+      return `./images/${encodeURIComponent(project.filename)}`;
+    }
+
+    function handleArchiveImgError(imgEl, projectId) {
+      const project = archiveProjects.find((p) => p.id === projectId);
+      if (!project || !imgEl.parentElement) return;
+      imgEl.style.display = 'none';
+      const fallback = imgEl.parentElement.querySelector('.svg-fallback');
+      if (fallback) fallback.classList.remove('hidden');
+    }
+
+    function buildPlaceholderSVG(project) {
+      return `
+        <svg viewBox="0 0 600 420" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g-${project.id}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${project.bg1}" />
+              <stop offset="100%" stop-color="${project.bg2}" />
+            </linearGradient>
+            <pattern id="grid-${project.id}" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="${project.accent}" stroke-opacity="0.14" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="600" height="420" fill="url(#g-${project.id})" />
+          <rect width="600" height="420" fill="url(#grid-${project.id})" />
+          <circle cx="480" cy="95" r="110" fill="${project.accent}" fill-opacity="0.08" />
+          <text x="50%" y="52%" text-anchor="middle" fill="none" stroke="${project.accent}" stroke-opacity="0.45" stroke-width="3"
+                font-family="Orbitron, sans-serif" font-size="136" font-weight="900" letter-spacing="4">${project.glyph}</text>
+          <rect x="24" y="24" width="120" height="28" fill="#05050a" fill-opacity="0.7" stroke="${project.accent}" stroke-width="1"/>
+          <text x="84" y="42" text-anchor="middle" fill="${project.accent}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${project.category}</text>
+          <text x="24" y="392" fill="#e2e8f0" fill-opacity="0.8" font-family="JetBrains Mono, monospace" font-size="12">${project.tagText}</text>
+        </svg>
+      `;
+    }
+
+    function getCategoryStyle(category) {
+      if (category === 'SPORTS') return 'text-cyberCyan border-cyberCyan/50 bg-cyberCyan/10';
+      if (category === 'BRUTALISM') return 'text-cyberPink border-cyberPink/50 bg-cyberPink/10';
+      if (category === 'UI/UX') return 'text-emerald-400 border-emerald-400/50 bg-emerald-400/10';
+      if (category === 'BRANDING') return 'text-amber-400 border-amber-400/50 bg-amber-400/10';
+      return 'text-cyberYellow border-cyberYellow/50 bg-cyberYellow/10';
+    }
+
+    function updateLoadedCounter() {
+      const counter = document.getElementById('loadedCounter');
+      if (counter) {
+        counter.textContent = `${archiveProjects.length} WORKS // LIVE`;
+      }
+    }
+
+    function renderArchive() {
+      const grid = document.getElementById('archiveGrid');
+      const filtered = currentArchiveFilter === 'all'
+        ? archiveProjects
+        : archiveProjects.filter((p) => p.category === currentArchiveFilter);
+
+      grid.innerHTML = filtered.map((project) => {
+        const badgeStyle = getCategoryStyle(project.category);
+        const imgUrl = getProjectImageSrc(project);
+        return `
+          <article class="group bg-panel/90 border border-white/15 hover:border-cyberCyan chamfer-card overflow-hidden transition flex flex-col">
+            <!-- Media Preview -->
+            <div onclick="openLightbox(${project.id})" class="relative aspect-[4/3] w-full overflow-hidden bg-obsidian cursor-pointer">
+              <img
+                src="${imgUrl}"
+                alt="${project.title}"
+                loading="lazy"
+                onerror="handleArchiveImgError(this, ${project.id})"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+              />
+              <div class="svg-fallback hidden w-full h-full">
+                ${buildPlaceholderSVG(project)}
+              </div>
+              <div class="absolute inset-0 bg-obsidian/0 group-hover:bg-obsidian/35 transition flex items-center justify-center">
+                <span class="opacity-0 group-hover:opacity-100 transition font-mono text-xs px-3 py-1.5 bg-obsidian/90 border border-cyberCyan text-cyberCyan chamfer-sm">
+                  <i class="fa-solid fa-expand mr-1.5"></i>INSPECT
+                </span>
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 border rounded-sm ${badgeStyle}">
+                    ${project.category}
+                  </span>
+                  <span class="font-mono text-[10px] text-slate-400 truncate">${project.filename}</span>
+                </div>
+                <h3 onclick="openLightbox(${project.id})" class="font-display text-lg font-bold text-white group-hover:text-cyberCyan transition cursor-pointer">
+                  ${project.title}
+                </h3>
+                <p class="text-slate-300 text-sm leading-relaxed mt-2">
+                  ${project.desc}
+                </p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Archive Filter Tabs
+    document.querySelectorAll('.archive-filter-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.archive-filter-tab').forEach((t) => {
+          t.classList.remove('active', 'border-cyberCyan/60', 'bg-cyberCyan/15', 'text-cyberCyan');
+          t.classList.add('border-white/20', 'text-slate-300');
+        });
+        tab.classList.add('active', 'border-cyberCyan/60', 'bg-cyberCyan/15', 'text-cyberCyan');
+        tab.classList.remove('border-white/20', 'text-slate-300');
+        currentArchiveFilter = tab.getAttribute('data-archive-filter');
+        renderArchive();
+      });
+    });
+
+    // Lightbox Modal Controls
+    function openLightbox(id) {
+      const project = archiveProjects.find((p) => p.id === id);
+      if (!project) return;
+      const modal = document.getElementById('lightboxModal');
+      const badge = document.getElementById('lightboxBadge');
+      const filename = document.getElementById('lightboxFilename');
+      const title = document.getElementById('lightboxTitle');
+      const desc = document.getElementById('lightboxDesc');
+      const media = document.getElementById('lightboxMedia');
+      const imgUrl = getProjectImageSrc(project);
+
+      badge.textContent = project.category;
+      badge.className = `font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-sm border ${getCategoryStyle(project.category)}`;
+      filename.textContent = project.filename;
+      title.textContent = project.title;
+      desc.textContent = project.desc;
+
+      media.innerHTML = `
+        <img
+          src="${imgUrl}"
+          alt="${project.title}"
+          onerror="handleArchiveImgError(this, ${project.id})"
+          class="max-h-[60vh] w-auto object-contain rounded-sm border border-white/10"
+        />
+        <div class="svg-fallback hidden w-full max-w-xl aspect-[4/3]">
+          ${buildPlaceholderSVG(project)}
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightboxModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('lightboxModal').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxModal') closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Initial render
+    renderArchive();
+    updateLoadedCounter();
+  </script>
+</body>
+</html>
